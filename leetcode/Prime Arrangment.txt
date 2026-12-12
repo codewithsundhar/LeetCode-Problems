@@ -1,0 +1,41 @@
+class Solution {
+    public int numPrimeArrangements(int n) {
+        int primecount = 0;
+        int nonprimecount = 0;
+       for(int i=1;i<=n;i++)
+       {
+        int count = 0;
+        for(int j=1;j<=i;j++)
+        {
+            if(i%j==0)
+            {
+                count++;
+            }
+        }
+        if(count==2)
+        {
+            primecount++;
+        }
+        else
+        {
+            nonprimecount++;
+        }
+       }
+      long primeFactorial = 1;
+        long nonprimeFactorial = 1;
+
+        int mod = 1000000007;
+
+        for(int i = 1; i <= primecount; i++) {
+            primeFactorial = (primeFactorial * i) % mod;
+        }
+
+        for(int i = 1; i <= nonprimecount; i++) {
+            nonprimeFactorial = (nonprimeFactorial * i) % mod;
+        }
+
+        long answer = (primeFactorial * nonprimeFactorial) % mod;
+
+        return (int) answer;
+    }
+}
