@@ -1,0 +1,68 @@
+Given an array of integers nums, sort the array in ascending order and return it.
+
+You must solve the problem without using any built-in functions in O(nlog(n)) time complexity and with the smallest space complexity possible.
+
+ 
+
+Example 1:
+
+Input: nums = [5,2,3,1]
+Output: [1,2,3,5]
+Explanation: After sorting the array, the positions of some numbers are not changed (for example, 2 and 3), while the positions of other numbers are changed (for example, 1 and 5).
+Example 2:
+
+Input: nums = [5,1,1,2,0,0]
+Output: [0,0,1,1,2,5]
+Explanation: Note that the values of nums are not necessarily unique.
+ 
+
+Constraints:
+
+1 <= nums.length <= 5 * 104
+-5 * 104 <= nums[i] <= 5 * 104
+
+Answer:
+
+class Solution {
+    public int partition(int[]arr,int low,int high)
+    {
+        
+    int random = low + (int)(Math.random() * (high - low + 1));
+
+    int temp = arr[random];
+    arr[random] = arr[high];
+    arr[high] = temp;
+    int pi = arr[high];
+    int i = low-1;
+
+        for(int j=low;j<high;j++)
+        {
+            if(arr[j]<pi)
+            {
+                i++;
+                temp = arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
+                 
+            }
+        }
+        temp = arr[i+1];
+        arr[i+1]=arr[high];
+        arr[high]=temp;
+        return i+1;
+
+    }
+    public void quickSort(int[]arr,int low,int high)
+    {
+        if(low<high)
+        {
+            int pivot = partition(arr,low,high);
+            quickSort(arr,low,pivot-1);
+            quickSort(arr,pivot+1,high);
+        }
+    }
+    public int[] sortArray(int[] nums) {
+        quickSort(nums,0,nums.length-1);
+        return nums;
+    }
+}
